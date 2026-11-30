@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="es">
 <head>
@@ -5,124 +6,379 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070b16">
   <title>BLUE LOCK FUTSAL · Recuperar contraseña</title>
+
   <style>
-    :root{color-scheme:dark;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#102b53 0,#070b16 55%);color:#eef4ff}
-    main{width:min(100%,470px);padding:32px;border:1px solid #24446d;border-radius:20px;background:#0b1425;box-shadow:0 20px 70px #0008}
-    .tag{color:#54b7ff;font-size:12px;font-weight:800;letter-spacing:3px}
-    h1{font-size:27px;margin:10px 0 8px}
-    p{color:#aabbd2;line-height:1.55}
-    label{display:block;margin:18px 0 7px;font-size:13px;color:#cbd8e9}
-    input{width:100%;padding:13px 14px;border:1px solid #294563;border-radius:10px;background:#07101e;color:white;font-size:16px;outline:none}
-    input:focus{border-color:#36a9ff;box-shadow:0 0 0 3px #36a9ff22}
-    button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:10px;background:linear-gradient(90deg,#0879df,#18b8ed);color:white;font-weight:800;font-size:15px;cursor:pointer}
-    button:disabled{opacity:.55;cursor:wait}
-    #status{margin-top:17px;padding:12px;border-radius:9px;font-size:14px;display:none;overflow-wrap:anywhere}
-    #status.info{display:block;background:#12243b;color:#b9dfff}
-    #status.error{display:block;background:#3a1720;color:#ffc4ce}
-    #status.success{display:block;background:#123326;color:#b9f4d0}
-    .small{font-size:12px;color:#71849e;margin-top:22px}
-    #form{display:none}
+    :root {
+      color-scheme: dark;
+      font-family: Inter, system-ui, Segoe UI, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(ellipse at top, #102b53 0, #070b16 55%);
+      color: #eef4ff;
+    }
+
+    main {
+      width: min(100%, 470px);
+      padding: 32px;
+      border: 1px solid #24446d;
+      border-radius: 20px;
+      background: #0b1425;
+      box-shadow: 0 20px 70px #0008;
+    }
+
+    .tag {
+      color: #54b7ff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    h1 {
+      font-size: 27px;
+      margin: 10px 0 8px;
+    }
+
+    p {
+      color: #aabbd2;
+      line-height: 1.55;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 7px;
+      font-size: 13px;
+      color: #cbd8e9;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #294563;
+      border-radius: 10px;
+      background: #07101e;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #36a9ff;
+      box-shadow: 0 0 0 3px #36a9ff22;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #0879df, #18b8ed);
+      color: white;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
+    #status {
+      margin-top: 17px;
+      padding: 12px;
+      border-radius: 9px;
+      font-size: 14px;
+      display: none;
+      overflow-wrap: anywhere;
+    }
+
+    #status.info {
+      display: block;
+      background: #12243b;
+      color: #b9dfff;
+    }
+
+    #status.error {
+      display: block;
+      background: #3a1720;
+      color: #ffc4ce;
+    }
+
+    #status.success {
+      display: block;
+      background: #123326;
+      color: #b9f4d0;
+    }
+
+    .small {
+      font-size: 12px;
+      color: #71849e;
+      margin-top: 22px;
+    }
+
+    #form {
+      display: none;
+    }
   </style>
 </head>
+
 <body>
-<main>
-  <div class="tag">NEO MAKAKOS FC · BLUE LOCK FUTSAL</div>
-  <h1>Restablecer contraseña</h1>
-  <p>Estás a un paso de volver al campo. Crea una contraseña nueva para tu cuenta.</p>
-  <form id="form">
-    <label for="password">Nueva contraseña</label>
-    <input id="password" type="password" minlength="8" autocomplete="new-password" required placeholder="Mínimo 8 caracteres">
-    <label for="confirm">Confirmar contraseña</label>
-    <input id="confirm" type="password" minlength="8" autocomplete="new-password" required placeholder="Repite la contraseña">
-    <button id="submit" type="submit">Guardar nueva contraseña</button>
-  </form>
-  <div id="status" role="status" aria-live="polite"></div>
-  <div class="small">Si no has solicitado este cambio, puedes cerrar esta página. Nunca compartas el enlace de recuperación.</div>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-(() => {
-  const SUPABASE_URL = "https://acjchkcugpehnanmvnnl.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_RgyIB8OB3OwDpY1kHx446A_QFO3lYl4";
-  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-  });
+  <main>
+    <div class="tag">NEO MAKAKOS FC · BLUE LOCK FUTSAL</div>
 
-  const form = document.getElementById("form");
-  const statusBox = document.getElementById("status");
-  const submit = document.getElementById("submit");
-  let ready = false;
+    <h1>Restablecer contraseña</h1>
 
-  function status(message, type) {
-    statusBox.textContent = message;
-    statusBox.className = type;
-  }
+    <p>
+      Estás a un paso de volver al campo.
+      Crea una contraseña nueva para tu cuenta.
+    </p>
 
-  async function prepareRecovery() {
-    status("Validando el enlace de recuperación…", "info");
-    try {
-      const url = new URL(window.location.href);
-      const hash = new URLSearchParams(url.hash.replace(/^#/, ""));
-      const code = url.searchParams.get("code");
-      const tokenHash = url.searchParams.get("token_hash");
-      const type = url.searchParams.get("type");
+    <form id="form">
+      <label for="password">Nueva contraseña</label>
+      <input
+        id="password"
+        type="password"
+        minlength="8"
+        autocomplete="new-password"
+        required
+        placeholder="Mínimo 8 caracteres"
+      >
 
-      let error = null;
-      if (tokenHash && type === "recovery") {
-        ({ error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: "recovery" }));
-      } else if (code) {
-        ({ error } = await supabase.auth.exchangeCodeForSession(code));
-      } else if (hash.get("access_token") && hash.get("refresh_token")) {
-        ({ error } = await supabase.auth.setSession({
-          access_token: hash.get("access_token"),
-          refresh_token: hash.get("refresh_token")
-        }));
-      } else {
-        const { data, error: sessionError } = await supabase.auth.getSession();
-        error = sessionError;
-        if (!data.session) {
-          throw new Error("El enlace no contiene una sesión válida. Solicita otro correo de recuperación desde la aplicación.");
+      <label for="confirm">Confirmar contraseña</label>
+      <input
+        id="confirm"
+        type="password"
+        minlength="8"
+        autocomplete="new-password"
+        required
+        placeholder="Repite la contraseña"
+      >
+
+      <button id="submit" type="submit">
+        Guardar nueva contraseña
+      </button>
+    </form>
+
+    <div id="status" role="status" aria-live="polite"></div>
+
+    <div class="small">
+      Si no has solicitado este cambio, puedes cerrar esta página.
+      Nunca compartas el enlace de recuperación.
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    (() => {
+      // CONFIGURACIÓN DE SUPABASE
+      const SUPABASE_URL =
+        "https://acjchkcugpehnanmvnnl.supabase.co";
+
+      // Misma clave pública que utiliza la aplicación principal
+      const SUPABASE_KEY =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFjamNoa2N1Z3BlaG5hbm12bm5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NjQyMDAsImV4cCI6MjExMTU0MDIwMH0.oV-GmNT7Xetw_7enVwZkVOtu9yDsDHrXDkNKuV9VyUo";
+
+      const form = document.getElementById("form");
+      const statusBox = document.getElementById("status");
+      const submit = document.getElementById("submit");
+
+      let ready = false;
+      let supabase;
+
+      function showStatus(message, type) {
+        statusBox.textContent = message;
+        statusBox.className = type;
+      }
+
+      async function prepareRecovery() {
+        showStatus("Validando el enlace de recuperación…", "info");
+
+        try {
+          if (!window.supabase) {
+            throw new Error(
+              "No se pudo cargar la librería de Supabase. Comprueba tu conexión."
+            );
+          }
+
+          supabase = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY.trim(),
+            {
+              auth: {
+                persistSession: true,
+                autoRefreshToken: true,
+                detectSessionInUrl: false
+              }
+            }
+          );
+
+          const url = new URL(window.location.href);
+          const hash = new URLSearchParams(
+            url.hash.replace(/^#/, "")
+          );
+
+          const code = url.searchParams.get("code");
+          const tokenHash = url.searchParams.get("token_hash");
+          const type = url.searchParams.get("type");
+
+          const urlError =
+            url.searchParams.get("error_description") ||
+            hash.get("error_description");
+
+          if (urlError) {
+            throw new Error(decodeURIComponent(urlError.replace(/\+/g, " ")));
+          }
+
+          let result;
+
+          if (tokenHash && type === "recovery") {
+            result = await supabase.auth.verifyOtp({
+              token_hash: tokenHash,
+              type: "recovery"
+            });
+
+          } else if (code) {
+            result = await supabase.auth.exchangeCodeForSession(code);
+
+          } else if (
+            hash.get("access_token") &&
+            hash.get("refresh_token")
+          ) {
+            result = await supabase.auth.setSession({
+              access_token: hash.get("access_token"),
+              refresh_token: hash.get("refresh_token")
+            });
+
+          } else {
+            const { data, error } =
+              await supabase.auth.getSession();
+
+            if (error) throw error;
+
+            if (!data.session) {
+              throw new Error(
+                "El enlace no contiene una sesión válida. Solicita un nuevo correo de recuperación."
+              );
+            }
+
+            result = { error: null };
+          }
+
+          if (result.error) {
+            throw result.error;
+          }
+
+          const { data, error } =
+            await supabase.auth.getSession();
+
+          if (error) throw error;
+
+          if (!data.session) {
+            throw new Error(
+              "No se pudo validar la sesión. Solicita un enlace nuevo."
+            );
+          }
+
+          ready = true;
+          form.style.display = "block";
+
+          showStatus(
+            "Enlace validado correctamente. Ya puedes establecer tu nueva contraseña.",
+            "success"
+          );
+
+          // Limpiar los tokens de la barra de direcciones
+          history.replaceState(
+            null,
+            document.title,
+            window.location.pathname
+          );
+
+        } catch (error) {
+          console.error("Error de recuperación:", error);
+
+          showStatus(
+            error.message || "No se pudo validar el enlace.",
+            "error"
+          );
         }
       }
 
-      if (error) throw error;
-      const { data } = await supabase.auth.getSession();
-      if (!data.session) throw new Error("No se pudo validar la sesión. Solicita un enlace nuevo.");
-      ready = true;
-      form.style.display = "block";
-      status("Enlace validado. Ya puedes establecer tu nueva contraseña.", "success");
-      history.replaceState(null, document.title, window.location.pathname);
-    } catch (e) {
-      status(e.message || "No se pudo validar el enlace. Solicita uno nuevo.", "error");
-    }
-  }
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
 
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (!ready) return;
-    const password = document.getElementById("password").value;
-    const confirm = document.getElementById("confirm").value;
-    if (password.length < 8) return status("La contraseña debe tener al menos 8 caracteres.", "error");
-    if (password !== confirm) return status("Las contraseñas no coinciden.", "error");
+        if (!ready) return;
 
-    submit.disabled = true;
-    submit.textContent = "Guardando…";
-    const { error } = await supabase.auth.updateUser({ password });
-    if (error) {
-      status(error.message, "error");
-      submit.disabled = false;
-      submit.textContent = "Guardar nueva contraseña";
-      return;
-    }
-    await supabase.auth.signOut();
-    form.style.display = "none";
-    status("¡Contraseña actualizada! Ya puedes cerrar esta página y abrir BlueLockFutsal-Portable-1.0.0.exe para iniciar sesión con tu nueva contraseña.", "success");
-  });
+        const password =
+          document.getElementById("password").value;
 
-  prepareRecovery();
-})();
-</script>
+        const confirm =
+          document.getElementById("confirm").value;
+
+        if (password.length < 8) {
+          showStatus(
+            "La contraseña debe tener al menos 8 caracteres.",
+            "error"
+          );
+          return;
+        }
+
+        if (password !== confirm) {
+          showStatus(
+            "Las contraseñas no coinciden.",
+            "error"
+          );
+          return;
+        }
+
+        submit.disabled = true;
+        submit.textContent = "Guardando…";
+
+        try {
+          const { error } =
+            await supabase.auth.updateUser({
+              password: password
+            });
+
+          if (error) throw error;
+
+          await supabase.auth.signOut();
+
+          ready = false;
+          form.style.display = "none";
+
+          showStatus(
+            "¡Contraseña actualizada! Ya puedes abrir BLUE LOCK FUTSAL e iniciar sesión con tu nueva contraseña.",
+            "success"
+          );
+
+        } catch (error) {
+          console.error("Error al cambiar contraseña:", error);
+
+          showStatus(
+            error.message || "No se pudo actualizar la contraseña.",
+            "error"
+          );
+
+          submit.disabled = false;
+          submit.textContent = "Guardar nueva contraseña";
+        }
+      });
+
+      prepareRecovery();
+    })();
+  </script>
 </body>
 </html>
