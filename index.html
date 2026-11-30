@@ -47,18 +47,84 @@
           <p class="text-slate-400 text-sm mt-2">Acceso privado · Neo Makakos FC</p>
         </div>
 
-        <form id="auth-form" class="space-y-4">
-          <label class="block text-xs text-slate-300 font-bold">CORREO ELECTRÓNICO
-            <input id="auth-email" type="email" required autocomplete="username" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-3 text-white outline-none focus:border-cyan-400">
-          </label>
-          <label class="block text-xs text-slate-300 font-bold">CONTRASEÑA
-            <input id="auth-password" type="password" required autocomplete="current-password" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-3 text-white outline-none focus:border-cyan-400">
-          </label>
-          <p id="auth-error" class="hidden text-sm text-rose-400"></p>
-          <button id="auth-submit" type="submit" class="w-full rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-orbitron font-black py-3 transition">INICIAR SESIÓN</button>
-          <button type="button" onclick="sendRecoveryEmail()" class="w-full text-xs text-cyan-300 hover:text-cyan-200 underline underline-offset-4 py-2">¿HAS OLVIDADO TU CONTRASEÑA?</button>
-          <button type="button" onclick="showSignUp()" class="w-full rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-orbitron font-bold py-3 transition">CREAR CUENTA</button>
-        </form>
+    <div id="login-view">
+    <form id="auth-form" class="space-y-4">
+        <label class="block text-xs text-slate-300 font-bold">
+            CORREO ELECTRÓNICO
+            <input id="auth-email" type="email" required autocomplete="username"
+                class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-3 text-white outline-none focus:border-cyan-400">
+        </label>
+
+        <label class="block text-xs text-slate-300 font-bold">
+            CONTRASEÑA
+            <input id="auth-password" type="password" required autocomplete="current-password"
+                class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-3 text-white outline-none focus:border-cyan-400">
+        </label>
+
+        <p id="auth-error" class="hidden text-sm text-rose-400"></p>
+
+        <button id="auth-submit" type="submit"
+            class="w-full rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-orbitron font-black py-3 transition">
+            INICIAR SESIÓN
+        </button>
+
+        <button type="button" onclick="sendRecoveryEmail()"
+            class="w-full text-xs text-cyan-300 hover:text-cyan-200 underline underline-offset-4 py-2">
+            ¿HAS OLVIDADO TU CONTRASEÑA?
+        </button>
+
+        <button type="button" onclick="showSignUp()"
+            class="w-full rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-orbitron font-bold py-3 transition">
+            CREAR CUENTA
+        </button>
+    </form>
+</div>
+
+<div id="signup-view" class="hidden">
+    <form id="signup-form" class="space-y-4">
+
+        <h2 class="font-orbitron text-lg text-cyan-400 font-bold text-center">
+            NUEVO JUGADOR
+        </h2>
+
+        <label class="block text-xs text-slate-300 font-bold">
+            NOMBRE
+            <input id="signup-name" type="text" required maxlength="60"
+                class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-3 text-white">
+        </label>
+
+        <label class="block text-xs text-slate-300 font-bold">
+            CORREO ELECTRÓNICO
+            <input id="signup-email" type="email" required autocomplete="email"
+                class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-3 text-white">
+        </label>
+
+        <label class="block text-xs text-slate-300 font-bold">
+            CONTRASEÑA
+            <input id="signup-password" type="password" required minlength="8" autocomplete="new-password"
+                class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-3 text-white">
+        </label>
+
+        <label class="block text-xs text-slate-300 font-bold">
+            REPETIR CONTRASEÑA
+            <input id="signup-confirm" type="password" required minlength="8" autocomplete="new-password"
+                class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-3 text-white">
+        </label>
+
+        <p id="signup-error" class="hidden text-sm text-rose-400"></p>
+        <p id="signup-success" class="hidden text-sm text-emerald-400"></p>
+
+        <button id="signup-submit" type="submit"
+            class="w-full rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-orbitron font-black py-3">
+            REGISTRARME
+        </button>
+
+        <button type="button" onclick="showLogin()"
+            class="w-full text-xs text-cyan-300 underline py-2">
+            VOLVER AL INICIO DE SESIÓN
+        </button>
+    </form>
+</div>
 
         <form id="signup-form" class="space-y-4 hidden">
           <h2 class="font-orbitron text-white font-bold text-center">CREAR CUENTA</h2>
@@ -603,17 +669,22 @@
         let currentUser = null, currentRole = null, currentPlayerId = null, realtimeChannel = null;
         let syncTimer = null, syncRunning = false, syncQueued = false, applyingRemote = false;
 
-        window.onload = async function() {
-            document.getElementById('auth-form').addEventListener('submit', handleSignIn);
-            document.getElementById('signup-form').addEventListener('submit', handleSignUp);
+       window.onload = async function() {
+    document.getElementById('auth-form').addEventListener('submit', handleSignIn);
+    document.getElementById('signup-form').addEventListener('submit', handleSignUp);
 
-            const { data: { session } } = await supabaseClient.auth.getSession();
-            if (session) await enterApp(session.user);
-            supabaseClient.auth.onAuthStateChange(async (_event, sessionNow) => {
-                if (sessionNow && (!currentUser || currentUser.id !== sessionNow.user.id)) await enterApp(sessionNow.user);
-                else if (!sessionNow && currentUser) leaveApp();
-            });
-        };
+    const { data: { session } } = await supabaseClient.auth.getSession();
+
+    if (session) await enterApp(session.user);
+
+    supabaseClient.auth.onAuthStateChange(async (_event, sessionNow) => {
+        if (sessionNow && (!currentUser || currentUser.id !== sessionNow.user.id)) {
+            await enterApp(sessionNow.user);
+        } else if (!sessionNow && currentUser) {
+            leaveApp();
+        }
+    });
+};
 
         function showSignUp() {
             document.getElementById('auth-form').classList.add('hidden');
@@ -692,7 +763,88 @@
                 button.textContent = 'REGISTRARME';
             }
         }
+function showSignUp() {
+    document.getElementById('login-view').classList.add('hidden');
+    document.getElementById('signup-view').classList.remove('hidden');
 
+    document.getElementById('auth-error').classList.add('hidden');
+    document.getElementById('signup-error').classList.add('hidden');
+    document.getElementById('signup-success').classList.add('hidden');
+}
+
+function showLogin() {
+    document.getElementById('signup-view').classList.add('hidden');
+    document.getElementById('login-view').classList.remove('hidden');
+
+    document.getElementById('signup-error').classList.add('hidden');
+    document.getElementById('signup-success').classList.add('hidden');
+}
+
+async function handleSignUp(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('signup-name').value.trim();
+    const email = document.getElementById('signup-email').value.trim();
+    const password = document.getElementById('signup-password').value;
+    const confirm = document.getElementById('signup-confirm').value;
+
+    const errorBox = document.getElementById('signup-error');
+    const successBox = document.getElementById('signup-success');
+    const button = document.getElementById('signup-submit');
+
+    errorBox.classList.add('hidden');
+    successBox.classList.add('hidden');
+
+    if (!name) {
+        errorBox.textContent = 'Introduce tu nombre.';
+        errorBox.classList.remove('hidden');
+        return;
+    }
+
+    if (password.length < 8) {
+        errorBox.textContent = 'La contraseña debe tener al menos 8 caracteres.';
+        errorBox.classList.remove('hidden');
+        return;
+    }
+
+    if (password !== confirm) {
+        errorBox.textContent = 'Las contraseñas no coinciden.';
+        errorBox.classList.remove('hidden');
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'CREANDO CUENTA...';
+
+    try {
+        const { data, error } = await registrationClient.auth.signUp({
+            email,
+            password,
+            options: {
+                data: {
+                    display_name: name
+                }
+            }
+        });
+
+        if (error) throw error;
+
+        document.getElementById('signup-form').reset();
+
+        successBox.textContent = data.session
+            ? 'Cuenta creada correctamente. Ahora puedes volver al inicio de sesión.'
+            : 'Cuenta creada. Revisa tu correo electrónico para confirmar el registro si te lo solicita Supabase. Después, comunica tu correo al administrador para que te autorice.';
+
+        successBox.classList.remove('hidden');
+
+    } catch (error) {
+        errorBox.textContent = error.message || 'No se pudo crear la cuenta.';
+        errorBox.classList.remove('hidden');
+    } finally {
+        button.disabled = false;
+        button.textContent = 'REGISTRARME';
+    }
+}
         async function sendRecoveryEmail() {
             const email = document.getElementById('auth-email').value.trim();
             const errorBox = document.getElementById('auth-error');
