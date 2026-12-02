@@ -126,25 +126,6 @@
     </form>
 </div>
 
-        <form id="signup-form" class="space-y-4 hidden">
-          <h2 class="font-orbitron text-white font-bold text-center">CREAR CUENTA</h2>
-          <label class="block text-xs text-slate-300 font-bold">NOMBRE
-            <input id="signup-name" type="text" required maxlength="60" autocomplete="name" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-3 text-white outline-none focus:border-cyan-400">
-          </label>
-          <label class="block text-xs text-slate-300 font-bold">CORREO ELECTRÓNICO
-            <input id="signup-email" type="email" required autocomplete="email" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-3 text-white outline-none focus:border-cyan-400">
-          </label>
-          <label class="block text-xs text-slate-300 font-bold">CONTRASEÑA
-            <input id="signup-password" type="password" required minlength="6" autocomplete="new-password" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-3 text-white outline-none focus:border-cyan-400">
-          </label>
-          <label class="block text-xs text-slate-300 font-bold">REPETIR CONTRASEÑA
-            <input id="signup-password-confirm" type="password" required minlength="6" autocomplete="new-password" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 p-3 text-white outline-none focus:border-cyan-400">
-          </label>
-          <p id="signup-error" class="hidden text-sm text-rose-400"></p>
-          <button id="signup-submit" type="submit" class="w-full rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-orbitron font-black py-3 transition">REGISTRARME</button>
-          <button type="button" onclick="showLogin()" class="w-full text-xs text-cyan-300 underline underline-offset-4 py-2">VOLVER AL INICIO DE SESIÓN</button>
-        </form>
-
         <p class="text-[11px] text-slate-500 text-center mt-5">Las cuentas nuevas necesitan autorización del administrador para acceder a Neo Makakos FC.</p>
       </div>
     </section>
@@ -463,7 +444,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="bg-slate-900 border border-rose-500/30 rounded-2xl p-5 space-y-4">
                     <h3 class="font-orbitron font-bold text-sm text-white">PROYECTO REBIRTH</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed">Cuando al menos <b>3 jugadores alcancen 99 OVR base</b>, podrás reiniciar el crecimiento de toda la plantilla. Cada atributo base baja 30 puntos (mínimo 30). Las armas, salarios, estadísticas históricas y récords máximos se conservan.</p>
+                    <p class="text-xs text-slate-300 leading-relaxed">Cuando al menos <b>3 jugadores alcancen 99 OVR base</b>, podrás reiniciar el crecimiento de toda la plantilla. Cada atributo base baja 30 puntos (mínimo 30). Las armas, salarios, estadísticas histórica y récords máximos se conservan.</p>
                     <div id="rebirth-status" class="text-xs p-3 rounded-lg bg-slate-950 border border-slate-800 text-amber-300">Necesitas 3 jugadores con 99 OVR.</div>
                     <button id="rebirth-button" onclick="performRebirth()" disabled class="w-full py-3 rounded-lg bg-rose-600/40 text-slate-500 font-orbitron font-bold text-xs disabled:cursor-not-allowed">DESBLOQUEAR REBIRTH</button>
                     <p class="text-[10px] text-slate-500">La operación afecta a todos los jugadores. Se guardará un registro de cada generación.</p>
@@ -966,7 +947,7 @@ async function handleSignUp(e) {
                 if(linkRows.length){const {error}=await supabaseClient.from('synergy_players').insert(linkRows);if(error)throw error;}
                 const {error:lineErr}=await supabaseClient.from('lineups').upsert({id:'current-lineup',team_id:TEAM_ID,name:'Alineación actual',player_ids:['slot0','slot1','slot2','slot3','slot4'].map(k=>pitchLineup[k]).filter(Boolean),extra_data:{pitchLineup}},{onConflict:'id'});if(lineErr)throw lineErr;
                 for(const [key,value] of [['generation',generation],['pitchLineup',pitchLineup]]){const {error}=await supabaseClient.from('app_settings').upsert({team_id:TEAM_ID,setting_key:key,setting_value:value},{onConflict:'team_id,setting_key'});if(error)throw error;}
-                const rebirthRows=rebirthHistory.map((r,i)=>({id:r.id||`rebirth-${i+1}`,team_id:TEAM_ID,generation:r.generation,snapshot:{players:r.players,elite:r.elite||[],snapshot:r.snapshot||[]},performed_by:currentUser.id}));
+                const rebirthRows=rebirthHistory.map((r,i)=>({id:r.id||`rebirth-${i+1}`,team_id:TEAM_ID,generation:r.generation,snapshot:{players:r.players,elite:r.elite||[],snapshot:r.snapshot||r.snapshot},performed_by:currentUser.id}));
                 if(rebirthRows.length){const {error}=await supabaseClient.from('rebirth_history').upsert(rebirthRows,{onConflict:'id'});if(error)throw error;}
                 showToast('Sincronizado con Supabase', 'success');
             } catch(e) { console.error('Supabase sync:',e); showToast('Error al sincronizar: '+(e.message||'revisa permisos'), 'error'); }
@@ -1790,3 +1771,4 @@ async function handleSignUp(e) {
     </script>
 </body>
 </html>
+```[cite: 4]
